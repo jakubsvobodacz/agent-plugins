@@ -1,0 +1,18 @@
+{
+  "name": "agent-roles",
+  "version": "0.1.0",
+  "description": "Injects an orchestrator role into the top-level Codex session and a worker role into every subagent, and ships scout and implementer subagent roles.",
+  "author": {
+    "name": "Jakub Svoboda"
+  },
+  "license": "MIT",
+  "keywords": ["subagents", "orchestration", "hooks", "multi-agent"],
+  "interface": {
+    "displayName": "Agent Roles",
+    "shortDescription": "Orchestrator for the main session, focused workers for subagents.",
+    "longDescription": "A SessionStart hook tells the top-level session to act as a pure orchestrator that delegates to subagents, runs at most three in parallel and stays available to the user. A SubagentStart hook tells every subagent to work in the foreground, never delegate further and end its turn with findings. Ports fprochazka/claude-code-plugins agent-roles to Codex.",
+    "developerName": "Jakub Svoboda",
+    "category": "Productivity",
+    "capabilities": ["Read"]
+  }
+}
