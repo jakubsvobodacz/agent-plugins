@@ -1,0 +1,18 @@
+{
+  "description": "Denies noisy build, test, lint and log-tail commands in the main session and points the agent at the noisy_runner subagent role",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "^Bash$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${PLUGIN_ROOT}/hooks/enforce-subagent.sh\"",
+            "timeout": 10,
+            "statusMessage": "noisy-tools: checking for noisy commands"
+          }
+        ]
+      }
+    ]
+  }
+}
