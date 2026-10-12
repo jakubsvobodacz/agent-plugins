@@ -1,0 +1,16 @@
+{
+  "description": "A few times per session, asks the model whether an uninvoked skill would materially improve the current request; silent otherwise",
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${PLUGIN_ROOT}/hooks/skill-nudge.sh\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}
