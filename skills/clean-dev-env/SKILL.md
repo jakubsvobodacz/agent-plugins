@@ -25,6 +25,8 @@ Ask the user which folders hold their code checkouts, unless they already said, 
 - `branch-gone`: no review found, but the branch was deleted on the remote. This relies on the last `git fetch --prune`.
 - `open`, `default-branch`, `detached`, `unknown`: not finished. Keep these.
 
+The `gh` and `glab` lookups need network access. If your sandbox blocks the network (Codex does by default), ask to run `checkouts.sh` outside the sandbox; otherwise every state falls back to git alone.
+
 If `docker info` succeeds, also run `docker system df` and note the reclaimable space.
 
 ## 2. Report
@@ -37,7 +39,7 @@ Lead with the current free space. Then show one table sorted by size: what it is
 
 ## 3. Delete
 
-After the confirmation, run the clean command from the scan for each confirmed item. Prefer the tool's own command, such as `uv cache clean`, over `rm -rf`, so the tool's index stays consistent. Delete finished-checkout build folders with `rm -rf <path>`.
+After the confirmation, run the clean command from the scan for each confirmed item. If your sandbox only allows writes inside the project (the Codex default), request approval for each delete instead of working around the sandbox. Prefer the tool's own command, such as `uv cache clean`, over `rm -rf`, so the tool's index stays consistent. Delete finished-checkout build folders with `rm -rf <path>`.
 
 When a step fails:
 

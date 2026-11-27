@@ -1,6 +1,6 @@
 {
   "name": "clean-dev-env",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Frees disk space on a Mac by clearing developer caches, leftover app-update downloads and build folders in checkouts whose pull request is merged or closed.",
   "author": {
     "name": "Jakub Svoboda",
@@ -17,6 +17,12 @@
     "longDescription": "Measures known developer cache locations on macOS (uv, npm, Yarn, pnpm, Homebrew, Go, Xcode and more), leftover app-update downloads, and build folders in checkouts whose pull or merge request is finished. It reports sizes first and deletes only what you confirm. It never runs sudo and never deletes source code.",
     "developerName": "Jakub Svoboda",
     "category": "Productivity",
-    "capabilities": ["Read", "Write"]
+    "capabilities": ["Read", "Write"],
+    "websiteURL": "https://github.com/jakubsvobodacz/clean-dev-env",
+    "defaultPrompt": [
+      "Free up disk space on my Mac",
+      "Find out what is filling my disk",
+      "Clear build folders in checkouts whose pull request is merged"
+    ]
   }
 }

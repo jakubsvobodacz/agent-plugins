@@ -6,6 +6,7 @@ set -u
 MIN_KB=${MIN_KB:-51200}
 TMP=${TMPDIR:-/tmp}
 TMP=${TMP%/}
+CODEX=${CODEX_HOME:-$HOME/.codex}
 TAB=$(printf '\t')
 
 kb() { du -sk "$@" 2>/dev/null | awk '{s += $1} END {print s + 0}'; }
@@ -53,6 +54,7 @@ printf 'TIER\tSIZE\tWHAT\tCOST OF DELETING\tCLEAN WITH\tPATHS\n'
   entry safe "Cypress binaries" "re-download" "rm -rf" "$HOME/Library/Caches/Cypress"
   entry safe "Rust toolchain uv uses for builds" "re-download" "rm -rf" "$HOME/Library/Caches/puccinialin"
   entry safe "Claude Code CLI logs" "nothing" "rm -rf" "$HOME/Library/Caches/claude-cli-nodejs"
+  entry safe "Codex plugin and app catalog cache" "re-download" "rm -rf" "$CODEX/cache"
   entry safe "App update leftovers" "nothing" "rm -rf" "$HOME"/Library/Caches/*.ShipIt "$HOME"/Library/Caches/*-updater "$TMP"/*.ShipIt.* "$TMP/DockerDesktopUpdates"
   entry ask "Maven repository" "every build downloads its dependencies again" "rm -rf" "$HOME/.m2/repository"
   entry ask "Gradle caches" "every build downloads its dependencies again" "rm -rf" "$HOME/.gradle/caches"
@@ -61,5 +63,11 @@ printf 'TIER\tSIZE\tWHAT\tCOST OF DELETING\tCLEAN WITH\tPATHS\n'
   entry ask "Docker Desktop data" "every Docker Desktop image, container and volume" "/Applications/Docker.app/Contents/MacOS/uninstall" "$HOME/Library/Containers/com.docker.docker"
   entry ask "Docker Desktop installer leftovers" "nothing" "rm -rf" "$HOME/Library/Application Support/com.docker.install"
   entry ask "Claude desktop Cowork VM image" "the app should download it again for the next Cowork task" "quit Claude, then rm -rf" "$HOME/Library/Application Support/Claude/vm_bundles"
+  set --
+  [ -e "$CODEX/packages/app-server-daemon/current" ] && for p in "$CODEX"/packages/app-server-daemon/releases/*; do
+    [ "$p" -ef "$CODEX/packages/app-server-daemon/current" ] || set -- ${1+"$@"} "$p"
+  done
+  entry ask "Old Codex app-server releases" "Codex cannot switch back to them without a download" "rm -rf" ${1+"$@"}
+  entry ask "Codex document and spreadsheet runtime" "document, slides, spreadsheet and PDF skills stop working until the ChatGPT app downloads it again" "quit ChatGPT and Codex, then rm -rf" "$HOME/.cache/codex-runtimes"
   entry ask "Trash" "the files in it" "empty the Trash in Finder" "$HOME/.Trash"
 } | sort -t "$TAB" -k1,1nr | cut -f2-
