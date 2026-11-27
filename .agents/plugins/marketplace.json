@@ -1,0 +1,32 @@
+{
+  "name": "jakubsvobodacz",
+  "interface": {
+    "displayName": "Jakub Svoboda's plugins"
+  },
+  "plugins": [
+    {
+      "name": "clean-dev-env",
+      "source": { "source": "local", "path": "./plugins/clean-dev-env" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    },
+    {
+      "name": "agent-roles",
+      "source": { "source": "local", "path": "./plugins/agent-roles" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    },
+    {
+      "name": "noisy-tools",
+      "source": { "source": "local", "path": "./plugins/noisy-tools" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    },
+    {
+      "name": "skill-nudge",
+      "source": { "source": "local", "path": "./plugins/skill-nudge" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    }
+  ]
+}

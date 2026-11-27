@@ -1,0 +1,17 @@
+{
+  "name": "jakubsvobodacz",
+  "owner": {
+    "name": "Jakub Svoboda",
+    "url": "https://github.com/jakubsvobodacz"
+  },
+  "description": "Jakub Svoboda's plugins for Claude Code.",
+  "plugins": [
+    {
+      "name": "clean-dev-env",
+      "description": "Frees disk space on a Mac by clearing developer caches, leftover app-update downloads and build folders in checkouts whose pull request is merged or closed.",
+      "category": "productivity",
+      "homepage": "https://github.com/jakubsvobodacz/agent-plugins/tree/main/plugins/clean-dev-env",
+      "source": "./plugins/clean-dev-env"
+    }
+  ]
+}
