@@ -1,0 +1,18 @@
+{
+  "name": "noisy-tools",
+  "version": "0.1.0",
+  "description": "Keeps build, test, lint and log-tail output out of the main Codex session by denying those commands there and delegating them to a noisy_runner subagent.",
+  "author": {
+    "name": "Jakub Svoboda"
+  },
+  "license": "MIT",
+  "keywords": ["subagents", "context", "hooks", "builds", "tests"],
+  "interface": {
+    "displayName": "Noisy Tools in Subagent",
+    "shortDescription": "Run builds, tests and linters in a subagent, get a short summary back.",
+    "longDescription": "A PreToolUse hook parses each shell command in the main session with bash-classify and denies the noisy ones (Maven, Gradle, npm/yarn/pnpm, Nx, pytest, ruff, mypy, cargo, go, make, kubectl logs, and more). The denial tells the agent to spawn the noisy_runner role, which runs the command, keeps the full log, and returns a pass/fail summary with the relevant failure excerpt. Ports fprochazka/claude-code-plugins noisy-tools-in-subagent to Codex.",
+    "developerName": "Jakub Svoboda",
+    "category": "Productivity",
+    "capabilities": ["Read"]
+  }
+}
