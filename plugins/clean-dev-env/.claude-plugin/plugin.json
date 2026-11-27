@@ -6,8 +6,8 @@
     "name": "Jakub Svoboda",
     "url": "https://github.com/jakubsvobodacz"
   },
-  "homepage": "https://github.com/jakubsvobodacz/clean-dev-env",
-  "repository": "https://github.com/jakubsvobodacz/clean-dev-env",
+  "homepage": "https://github.com/jakubsvobodacz/agent-plugins/tree/main/plugins/clean-dev-env",
+  "repository": "https://github.com/jakubsvobodacz/agent-plugins",
   "license": "MIT",
   "keywords": ["disk-space", "cleanup", "macos", "caches", "node_modules"]
 }

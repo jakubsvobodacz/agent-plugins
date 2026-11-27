@@ -8,7 +8,7 @@ A few times per session, asks Codex whether one of your installed skills would h
 
 Otherwise it adds nothing. The point is to learn the skills you forget you have, without a tip on every message.
 
-Verified against Codex CLI 0.162.1.
+Verified live against Codex CLI 0.162.1; installs and passes its hook tests on 0.172.0.
 
 ## When it fires
 
@@ -27,8 +27,8 @@ When it fires, it adds a short instruction to the model's context: tip only if a
 Requirements: Codex CLI 0.162 or newer, `bash`, `jq`.
 
 ```bash
-codex plugin marketplace add jakubsvobodacz/codex-skill-nudge
-codex plugin add skill-nudge@codex-skill-nudge
+codex plugin marketplace add jakubsvobodacz/agent-plugins
+codex plugin add skill-nudge@jakubsvobodacz
 ```
 
 Start Codex, run `/hooks`, review the `skill-nudge` hook and trust it. Codex skips plugin hooks until you trust them, and asks again after an update changes them.

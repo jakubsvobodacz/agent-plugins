@@ -1,6 +1,6 @@
 {
   "name": "skill-nudge",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Occasionally asks Codex whether a skill you did not invoke would have done the job better, and if so ends the reply with a one-line skill tip.",
   "author": {
     "name": "Jakub Svoboda"

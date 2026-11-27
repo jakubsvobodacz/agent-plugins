@@ -25,14 +25,14 @@ macOS. `gh` and `glab` are optional; without them, finished checkouts are detect
 Claude Code:
 
 ```bash
-claude plugin marketplace add jakubsvobodacz/claude-skills
+claude plugin marketplace add jakubsvobodacz/agent-plugins
 claude plugin install clean-dev-env@jakubsvobodacz
 ```
 
 Codex:
 
 ```bash
-codex plugin marketplace add jakubsvobodacz/codex-skills
+codex plugin marketplace add jakubsvobodacz/agent-plugins
 codex plugin add clean-dev-env@jakubsvobodacz
 ```
 

@@ -1,6 +1,6 @@
 {
   "name": "noisy-tools",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Keeps build, test, lint and log-tail output out of the main Codex session by denying those commands there and delegating them to a noisy_runner subagent.",
   "author": {
     "name": "Jakub Svoboda"

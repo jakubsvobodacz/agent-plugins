@@ -9,7 +9,7 @@ Turns the top-level Codex session into an orchestrator that delegates to subagen
 - **Model and effort by subtask.** A `scout` role (cheaper model, medium effort) for search and retrieval, an `implementer` role (strong model, high effort) for real work.
 - **Denials go to you.** When an approval, guardian or policy check blocks a subagent, the orchestrator reports it instead of routing around it.
 
-Verified against Codex CLI 0.162.1.
+Verified live against Codex CLI 0.162.1; installs and passes its hook tests on 0.172.0.
 
 ## How it works
 
@@ -19,15 +19,15 @@ Codex only spawns subagents when the user or the instructions explicitly ask for
 - A `SubagentStart` hook injects `roles/task-worker.md` into every spawned subagent, or `roles/resident-worker.md` for the agent types you list as resident.
 - `agents/scout.toml` and `agents/implementer.toml` are Codex agent roles. Codex loads roles only from `~/.codex/agents/` (or a trusted project's `.codex/agents/`), and plugins cannot ship them, so `scripts/install-roles.sh` copies them there and pins the models you choose.
 
-The roles pair well with [noisy-tools](https://github.com/jakubsvobodacz/codex-noisy-tools), whose `noisy_runner` role the orchestrator uses for builds, tests and linters.
+The roles pair well with [noisy-tools](../noisy-tools/), whose `noisy_runner` role the orchestrator uses for builds, tests and linters.
 
 ## Install
 
 Requirements: Codex CLI 0.162 or newer, `bash`, `jq`.
 
 ```bash
-codex plugin marketplace add jakubsvobodacz/codex-agent-roles
-codex plugin add agent-roles@codex-agent-roles
+codex plugin marketplace add jakubsvobodacz/agent-plugins
+codex plugin add agent-roles@jakubsvobodacz
 ```
 
 Start Codex, run `/hooks`, review the two `agent-roles` hooks and trust them. Codex skips plugin hooks until you trust them, and asks again after an update changes them.
@@ -35,7 +35,7 @@ Start Codex, run `/hooks`, review the two `agent-roles` hooks and trust them. Co
 Install the subagent roles. Pick a cheaper model for `scout`; without `--model`, a role gets the `model` from your `~/.codex/config.toml`.
 
 ```bash
-ROOT="$(ls -d "${CODEX_HOME:-$HOME/.codex}"/plugins/cache/codex-agent-roles/agent-roles/*/ | tail -1)"
+ROOT="$(ls -d "${CODEX_HOME:-$HOME/.codex}"/plugins/cache/jakubsvobodacz/agent-roles/*/ | tail -1)"
 bash "$ROOT/scripts/install-roles.sh" --model scout=<cheaper-model> --model implementer=<strong-model>
 ```
 

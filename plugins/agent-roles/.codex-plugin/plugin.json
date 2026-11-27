@@ -1,6 +1,6 @@
 {
   "name": "agent-roles",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Injects an orchestrator role into the top-level Codex session and a worker role into every subagent, and ships scout and implementer subagent roles.",
   "author": {
     "name": "Jakub Svoboda"

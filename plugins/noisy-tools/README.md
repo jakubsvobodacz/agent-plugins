@@ -4,7 +4,7 @@ Keeps build, test, lint and log-tail output out of your main Codex session. When
 
 Net effect: instead of 2,000 lines of Maven output in your main context, you get "3 tests failed at X:42, Y:87, Z:12 because …, full logs at /tmp/…".
 
-Verified against Codex CLI 0.162.1.
+Verified live against Codex CLI 0.162.1; installs and passes its hook tests on 0.172.0.
 
 ## How it works
 
@@ -26,8 +26,8 @@ uv tool install bash-classify
 Then add the marketplace and the plugin:
 
 ```bash
-codex plugin marketplace add jakubsvobodacz/codex-noisy-tools
-codex plugin add noisy-tools@codex-noisy-tools
+codex plugin marketplace add jakubsvobodacz/agent-plugins
+codex plugin add noisy-tools@jakubsvobodacz
 ```
 
 Start Codex, run `/hooks`, review the `noisy-tools` hook and trust it. Codex skips plugin hooks until you trust them, and asks again after an update changes them.
@@ -35,7 +35,7 @@ Start Codex, run `/hooks`, review the `noisy-tools` hook and trust it. Codex ski
 Install the `noisy_runner` role. Codex loads agent roles only from `~/.codex/agents/` (or a trusted project's `.codex/agents/`) and plugins cannot ship them, so a script copies it there. Pick a cheap, fast model; without `--model`, the role gets the `model` from your `~/.codex/config.toml`.
 
 ```bash
-ROOT="$(ls -d "${CODEX_HOME:-$HOME/.codex}"/plugins/cache/codex-noisy-tools/noisy-tools/*/ | tail -1)"
+ROOT="$(ls -d "${CODEX_HOME:-$HOME/.codex}"/plugins/cache/jakubsvobodacz/noisy-tools/*/ | tail -1)"
 bash "$ROOT/scripts/install-roles.sh" --model noisy_runner=<cheaper-model>
 ```
 
