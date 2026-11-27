@@ -1,0 +1,4 @@
+interface:
+  display_name: "Clean Dev Env"
+  short_description: "Free disk space by clearing dev caches and build folders"
+  default_prompt: "Use $clean-dev-env to measure what is filling my disk and free up space."
