@@ -1,0 +1,13 @@
+{
+  "name": "clean-dev-env",
+  "version": "0.1.0",
+  "description": "Frees disk space on a Mac by clearing developer caches, leftover app-update downloads and build folders in checkouts whose pull request is merged or closed.",
+  "author": {
+    "name": "Jakub Svoboda",
+    "url": "https://github.com/jakubsvobodacz"
+  },
+  "homepage": "https://github.com/jakubsvobodacz/clean-dev-env",
+  "repository": "https://github.com/jakubsvobodacz/clean-dev-env",
+  "license": "MIT",
+  "keywords": ["disk-space", "cleanup", "macos", "caches", "node_modules"]
+}
