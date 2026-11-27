@@ -1,0 +1,18 @@
+{
+  "name": "skill-nudge",
+  "version": "0.1.0",
+  "description": "Occasionally asks Codex whether a skill you did not invoke would have done the job better, and if so ends the reply with a one-line skill tip.",
+  "author": {
+    "name": "Jakub Svoboda"
+  },
+  "license": "MIT",
+  "keywords": ["skills", "hooks", "discoverability"],
+  "interface": {
+    "displayName": "Skill Nudge",
+    "shortDescription": "Learn the skills you forget you have, one tip at a time.",
+    "longDescription": "A UserPromptSubmit hook fires on the first substantive prompt of a session and then at most every five substantive prompts and ten minutes, four times per session. It asks the model to add a single tip line only when an uninvoked skill would materially change the result, and never repeats a skill already tipped in the session.",
+    "developerName": "Jakub Svoboda",
+    "category": "Productivity",
+    "capabilities": ["Read"]
+  }
+}
