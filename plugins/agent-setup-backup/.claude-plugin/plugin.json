@@ -1,0 +1,13 @@
+{
+  "name": "agent-setup-backup",
+  "version": "0.1.0",
+  "description": "Backs up and restores Claude Code and Codex configuration in a private git repo, with secrets replaced by placeholders and a scan that blocks any commit still holding a secret.",
+  "author": {
+    "name": "Jakub Svoboda",
+    "url": "https://github.com/jakubsvobodacz"
+  },
+  "homepage": "https://github.com/jakubsvobodacz/agent-plugins/tree/main/plugins/agent-setup-backup",
+  "repository": "https://github.com/jakubsvobodacz/agent-plugins",
+  "license": "MIT",
+  "keywords": ["backup", "restore", "dotfiles", "claude-code", "codex", "secrets"]
+}

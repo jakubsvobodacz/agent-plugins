@@ -27,6 +27,12 @@
       "source": { "source": "local", "path": "./plugins/skill-nudge" },
       "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
       "category": "Productivity"
+    },
+    {
+      "name": "agent-setup-backup",
+      "source": { "source": "local", "path": "./plugins/agent-setup-backup" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
     }
   ]
 }

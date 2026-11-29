@@ -10,6 +10,7 @@ Plugins for Claude Code and Codex. This one repo is the marketplace for both too
 | [agent-roles](plugins/agent-roles/) | Makes the top-level session an orchestrator that delegates to subagents, and gives every subagent a focused worker role | Use the [original](https://github.com/fprochazka/claude-code-plugins/tree/master/plugins/agent-roles) | Yes |
 | [noisy-tools](plugins/noisy-tools/) | Sends builds, tests and linters to a subagent so their output stays out of the main session | Use the [original](https://github.com/fprochazka/claude-code-plugins/tree/master/plugins/noisy-tools-in-subagent) | Yes |
 | [skill-nudge](plugins/skill-nudge/) | A few times per session, suggests an installed skill you forgot to use | No | Yes |
+| [agent-setup-backup](plugins/agent-setup-backup/) | Backs up and restores Claude Code and Codex config in a private git repo, with secrets replaced by placeholders and a scan that blocks any commit still holding one | Yes | Yes |
 
 ## Install
 
