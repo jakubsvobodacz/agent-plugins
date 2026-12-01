@@ -12,6 +12,13 @@
       "category": "productivity",
       "homepage": "https://github.com/jakubsvobodacz/agent-plugins/tree/main/plugins/clean-dev-env",
       "source": "./plugins/clean-dev-env"
+    },
+    {
+      "name": "agent-setup-backup",
+      "description": "Backs up and restores Claude Code and Codex configuration in a private git repo, with secrets replaced by placeholders and a scan that blocks any commit still holding a secret.",
+      "category": "productivity",
+      "homepage": "https://github.com/jakubsvobodacz/agent-plugins/tree/main/plugins/agent-setup-backup",
+      "source": "./plugins/agent-setup-backup"
     }
   ]
 }

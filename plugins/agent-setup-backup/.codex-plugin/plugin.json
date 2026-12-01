@@ -1,0 +1,28 @@
+{
+  "name": "agent-setup-backup",
+  "version": "0.1.0",
+  "description": "Backs up and restores Claude Code and Codex configuration in a private git repo, with secrets replaced by placeholders and a scan that blocks any commit still holding a secret.",
+  "author": {
+    "name": "Jakub Svoboda",
+    "url": "https://github.com/jakubsvobodacz"
+  },
+  "homepage": "https://github.com/jakubsvobodacz/agent-plugins/tree/main/plugins/agent-setup-backup",
+  "repository": "https://github.com/jakubsvobodacz/agent-plugins",
+  "license": "MIT",
+  "keywords": ["backup", "restore", "dotfiles", "claude-code", "codex", "secrets"],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Agent Setup Backup",
+    "shortDescription": "Back up and restore Claude Code and Codex config in a private git repo.",
+    "longDescription": "Copies Claude Code and Codex instructions, settings, skills, agents, hooks, plugin lists and auto-memory into a private git repo you own. Secret values are replaced with PLACEHOLDER, and every file is scanned for token-shaped values before anything is committed. It refuses to push to a GitHub repo that is not private. Restore shows a diff first, saves the live files it replaces, and never overwrites a live file with a sanitized copy unless you ask.",
+    "developerName": "Jakub Svoboda",
+    "category": "Productivity",
+    "capabilities": ["Read", "Write"],
+    "websiteURL": "https://github.com/jakubsvobodacz/agent-plugins/tree/main/plugins/agent-setup-backup",
+    "defaultPrompt": [
+      "Back up my Claude Code and Codex setup",
+      "Show what differs between my setup and the backup",
+      "Restore my Codex config from the backup"
+    ]
+  }
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Agent Setup Backup"
+  short_description: "Back up and restore Claude Code and Codex config"
+  default_prompt: "Use $agent-setup-backup to back up my Claude Code and Codex setup to my private backup repo."
